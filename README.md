@@ -1,1 +1,1 @@
-https://pedinfl.github.io/index.html/
+https://pedinfl.github.io/index/
