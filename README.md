@@ -1,1 +1,1 @@
-https://pedinfl.github.io/index/
+https://pedinfl.github.io/GYM-CORE-PROJECT/
