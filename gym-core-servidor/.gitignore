@@ -1,0 +1,16 @@
+# Banco de dados local (contém os dados do usuário — nunca versionar)
+gymcore.db
+gymcore.db-journal
+gymcore.db-wal
+gymcore.db-shm
+*.db
+*.sqlite
+
+# Backups exportados
+gymcore-backup-*.json
+
+# Segredos e ambiente
+.env
+.env.*
+
+node_modules/

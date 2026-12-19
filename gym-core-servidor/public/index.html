@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GYM CORE | Painel</title>
+
+    <!-- Folha de estilos: todo o visual do site (cores, layout, responsividade) está em style.css. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+    <!-- Menu lateral fixo: logo, botões de navegação e versão. No celular vira uma barra horizontal no topo. -->
+    <aside class="sidebar">
+
+        <!-- Logo da marca (arquivo assets/gym-core-logo.svg). -->
+        <div class="logo">
+        <img src="assets/gym-core-logo.svg" alt="GYM CORE">
+        </div>
+
+        <!-- Lista de botões de navegação. Cada botão tem data-view com o id da tela que abre (tratado em script.js). -->
+        <nav class="menu">
+
+            <!-- Menu: Home — apresentação do site e atalhos (tela aberta ao iniciar). -->
+            <button class="menu-item active" data-view="home">
+                Home
+            </button>
+
+            <!-- Menu: Painel — resumo geral: indicadores do mês e resumos de treino, nutrição e evolução. -->
+            <button class="menu-item" data-view="painel">
+                Painel
+            </button>
+
+            <!-- Menu: Meu perfil — dados pessoais e físicos, objetivo e backup dos dados. -->
+            <button class="menu-item" data-view="perfil">
+                Meu perfil
+            </button>
+
+            <!-- Menu: Treinamentos — monta a rotina de exercícios por divisão (Treino A a E). -->
+            <button class="menu-item" data-view="treinamentos">
+                Treinamentos
+            </button>
+
+            <!-- Menu: Checkpoint — registro diário de sono, água, energia e treino. -->
+            <button class="menu-item" data-view="checkpoint">
+                Checkpoint
+            </button>
+
+            <!-- Menu: Evolução — peso e medidas corporais, com gráfico. -->
+            <button class="menu-item" data-view="evolucao">
+                Evolução
+            </button>
+
+            <!-- Menu: Nutrição — metas diárias e registro de alimentos com calorias e macros. -->
+            <button class="menu-item" data-view="nutricao">
+                Nutrição
+            </button>
+
+            <!-- Menu: Biblioteca — cadastro e consulta de exercícios por grupo muscular. -->
+            <button class="menu-item" data-view="biblioteca">
+                Biblioteca
+            </button>
+
+        </nav>
+
+        <!-- Rodapé do menu: versão do sistema. -->
+        <div class="sidebar-footer">
+            <p>GYM CORE v1.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- Área principal: cabeçalho e as telas. Só uma tela fica visível por vez (as outras usam o atributo hidden). -->
+    <main class="main-content">
+
+        <!-- Cabeçalho: mostra o nome da tela atual (atualizado por script.js) e o subtítulo do site. -->
+        <header class="topbar">
+            <!-- Título da tela atual. Começa em "Home" e muda a cada navegação. -->
+            <h2 id="page-title">Home</h2>
+            <span>Minha área fitness</span>
+        </header>
+
+        <!-- TELA HOME -->
+<!-- TELA Home: apresentação do GYM CORE, atalhos rápidos e rodapé institucional. Não grava dados. -->
+<section class="page" id="home">
+
+    <!-- Banner de abertura com título, texto e botão de acesso ao Painel (imagem de fundo: assets/home-banner.jpg). -->
+    <div class="home-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-brand">GYM CORE</span>
+
+            <h1>
+                EVOLUÇÃO<br>
+                COM <span>MÉTODO.</span>
+            </h1>
+
+            <p>
+                Organize seus treinos, acompanhe sua evolução
+                e alcance seus objetivos.
+            </p>
+
+            <!-- Botão do banner: abre a tela Painel. -->
+            <button class="hero-button" data-view="painel">
+                Acessar meu painel →
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Título da seção de atalhos. -->
+    <div class="home-section-title">
+        <h2>Acesso rápido</h2>
+        <p>Explore as ferramentas da GYM CORE.</p>
+    </div>
+
+    <!-- Grade com 4 atalhos rápidos; cada card abre uma tela e usa uma imagem de fundo definida no CSS. -->
+    <div class="home-shortcuts">
+
+        <!-- Atalho 01: abre Treinamentos. -->
+        <button class="home-shortcut" data-view="treinamentos">
+            <span>01</span>
+            <h3>Treinamentos</h3>
+            <p>Organize sua rotina de exercícios.</p>
+        </button>
+
+        <!-- Atalho 02: abre Evolução. -->
+        <button class="home-shortcut" data-view="evolucao">
+            <span>02</span>
+            <h3>Evolução</h3>
+            <p>Acompanhe suas medidas e resultados.</p>
+        </button>
+
+        <!-- Atalho 03: abre Nutrição. -->
+        <button class="home-shortcut" data-view="nutricao">
+            <span>03</span>
+            <h3>Nutrição</h3>
+            <p>Controle sua alimentação e macros.</p>
+        </button>
+
+        <!-- Atalho 04: abre Checkpoint. -->
+        <button class="home-shortcut" data-view="checkpoint">
+            <span>04</span>
+            <h3>Checkpoint</h3>
+            <p>Registre seus hábitos e desempenho.</p>
+        </button>
+
+    </div>
+
+    <!-- Frase institucional em destaque. -->
+    <div class="home-phrase">
+        <p>DISCIPLINA É O QUE GERA <span>RESULTADO.</span></p>
+    </div>
+
+    <!-- Seção "Sobre a GYM CORE": texto de apresentação e 3 cartões de recursos. -->
+    <div class="home-about">
+
+        <!-- Texto de apresentação com botão que abre o Painel. -->
+        <div class="home-about-intro">
+            <span class="home-kicker">SOBRE A GYM CORE</span>
+    
+            <h2>
+                MAIS QUE TREINAR.
+                <span>EVOLUIR COM MÉTODO.</span>
+            </h2>
+    
+            <p>
+                A GYM CORE é uma plataforma criada para organizar
+                sua rotina fitness, acompanhar seu desenvolvimento
+                e transformar seus objetivos em resultados.
+            </p>
+    
+            <!-- Botão "Explorar plataforma": abre a tela Painel. -->
+            <button class="home-about-button" data-view="painel">
+                EXPLORAR PLATAFORMA →
+            </button>
+        </div>
+    
+        <!-- Lista dos 3 recursos principais da plataforma (apenas texto informativo). -->
+        <div class="home-features">
+    
+            <!-- Recurso 01: Treinamento (texto informativo). -->
+            <article class="home-feature">
+                <span class="feature-number">01 / TREINAMENTO</span>
+    
+                <h3>Treine com estratégia.</h3>
+    
+                <p>
+                    Organize suas divisões de treino, registre exercícios
+                    e acompanhe sua rotina de treinamento.
+                </p>
+            </article>
+    
+            <!-- Recurso 02: Nutrição (texto informativo). -->
+            <article class="home-feature">
+                <span class="feature-number">02 / NUTRIÇÃO</span>
+    
+                <h3>Controle sua alimentação.</h3>
+    
+                <p>
+                    Registre refeições, acompanhe calorias e monitore
+                    seus macronutrientes diariamente.
+                </p>
+            </article>
+    
+            <!-- Recurso 03: Evolução (texto informativo). -->
+            <article class="home-feature">
+                <span class="feature-number">03 / EVOLUÇÃO</span>
+    
+                <h3>Acompanhe seus resultados.</h3>
+    
+                <p>
+                    Registre medidas corporais, monitore seu peso
+                    e visualize sua evolução ao longo do tempo.
+                </p>
+            </article>
+    
+        </div>
+    
+    </div>
+
+    <!-- RODAPÉ DA HOME -->
+
+<!-- Rodapé da Home: marca, lema, direitos reservados, contato e versão. -->
+<footer class="home-footer">
+
+    <div class="home-footer-main">
+
+        <div class="home-footer-brand">
+            <img
+                src="assets/gym-core-logo.svg"
+                alt="GYM CORE"
+                class="home-footer-logo"
+            >
+
+            <p>
+                Sua evolução começa aqui.
+            </p>
+        </div>
+
+        <div class="home-footer-info">
+            <span>PLATAFORMA FITNESS</span>
+
+            <p>
+                Treinamento • Nutrição • Evolução
+            </p>
+        </div>
+
+    </div>
+
+    <div class="home-footer-bottom">
+
+        <span>
+            © 2026 GYM CORE. Todos os direitos reservados. <br>
+            Contato: pedrofreitassenai@gmail.com
+        </span>
+
+        <span class="home-footer-version">
+            VERSÃO 1.0
+        </span>
+
+    </div>
+
+</footer>
+
+</section>
+
+
+        <!-- TELA PAINEL -->
+        <!-- TELA Painel: visão geral. Os valores são calculados em script.js ao abrir a tela. -->
+        <section class="page" id="painel" hidden>
+
+            <!-- Boas-vindas: mostra o nome e o objetivo do perfil (ou pede o cadastro do perfil). -->
+            <div class="welcome">
+                <h1 id="welcome-name">Bem-vindo ao GYM CORE!</h1>
+                <p id="welcome-goal">Acompanhe seus resultados e mantenha sua evolução.</p>
+            </div>
+
+            <!-- Painel — indicadores principais do mês e o peso do perfil. -->
+            <div class="dashboard-cards">
+
+                <!-- Card: peso atual do perfil. -->
+                <article class="card">
+                    <h3>Peso atual</h3>
+                    <p id="dashboard-weight">-- kg</p>
+                </article>
+
+                <!-- Card: quantidade de checkpoints registrados no mês atual. -->
+                <article class="card">
+                    <h3>Registros no mês</h3>
+                    <p id="dashboard-checkpoints">0</p>
+                </article>
+            
+                <!-- Card: dias do mês atual com treino marcado como "Realizado". -->
+                <article class="card">
+                    <h3>Treinos realizados (mês)</h3>
+                    <p id="dashboard-training-days">0</p>
+                </article>
+            
+                <!-- Card: média de horas de sono no mês atual. -->
+                <article class="card">
+                    <h3>Média de sono (mês)</h3>
+                    <p id="dashboard-sleep">0h</p>
+                </article>
+            
+                <!-- Card: média de água (litros) no mês atual. -->
+                <article class="card">
+                    <h3>Média de água (mês)</h3>
+                    <p id="dashboard-water">0 L</p>
+                </article>
+            
+            </div>
+            
+            <!-- Três resumos maiores: rotina de treino, nutrição de hoje e última evolução física. -->
+            <div class="dashboard-section">
+
+                <!-- Resumo: quantidade de exercícios da rotina e divisões usadas. -->
+                <article class="card">
+                    <h3>Minha rotina de treino</h3>
+                    <p id="dashboard-workout-count">
+                        Nenhum exercício cadastrado.
+                    </p>
+                    <p id="dashboard-workout-divisions">
+                        Cadastre seus treinamentos.
+                    </p>
+                </article>
+
+                <!-- Resumo: calorias e proteínas consumidas hoje em relação às metas. -->
+                <article class="card">
+                    <h3>Resumo nutricional de hoje</h3>
+                    <p id="dashboard-nutrition-calories">
+                        0 / -- kcal
+                    </p>
+                    <p id="dashboard-nutrition-protein">
+                        0 / -- g de proteína
+                    </p>
+                </article>
+
+                <!-- Resumo: peso e data do registro de evolução mais recente. -->
+                <article class="card">
+                    <h3>Última evolução física</h3>
+                    <p id="dashboard-evolution-weight">
+                        Nenhuma medição registrada.
+                    </p>
+                    <p id="dashboard-evolution-date">
+                        Registre sua evolução física.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+       <!-- TELA Meu perfil: formulário de dados pessoais e físicos (salvo no navegador) e backup dos dados. -->
+       <section class="page" id="perfil" hidden>
+
+    <div class="section-heading">
+        <h1>Meu perfil</h1>
+        <p>Gerencie suas informações pessoais e físicas.</p>
+    </div>
+
+    <!-- Formulário do perfil. Ao enviar, salva os dados e atualiza o Painel. -->
+    <form id="profile-form">
+
+        <div class="form-container">
+
+            <!-- Grupo de campos: nome, idade e sexo. -->
+            <fieldset class="form-group">
+
+                <legend>Dados pessoais</legend>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" required
+                               placeholder="Digite seu nome">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="idade">Idade</label>
+                        <input type="number" id="idade"
+                               min="14" max="100" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="outro">Outro</option>
+                            <option value="nao-informado">Prefiro não informar</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- Grupo de campos: altura, peso atual e tempo de treinamento. -->
+            <fieldset class="form-group">
+
+                <legend>Informações físicas</legend>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="altura">Altura (cm)</label>
+                        <input type="number" id="altura"
+                               min="100" max="250" required
+                               placeholder="Ex: 180">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="peso">Peso atual (kg)</label>
+                        <input type="number" id="peso"
+                               min="20" max="300" step="0.1" required
+                               placeholder="Ex: 68.5">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="tempo-treino">Tempo de treinamento</label>
+                        <select id="tempo-treino" required>
+                            <option value="">Selecione</option>
+                            <option value="menos de 6 meses">Menos de 6 meses</option>
+                            <option value="6 meses a 1 ano">6 meses a 1 ano</option>
+                            <option value="1 a 3 anos">1 a 3 anos</option>
+                            <option value="mais de 3 anos">Mais de 3 anos</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- Grupo de campo: objetivo principal. -->
+            <fieldset class="form-group">
+
+                <legend>Objetivos</legend>
+
+                <div class="form-field">
+
+                    <label for="objetivo">Objetivo principal</label>
+
+                    <select id="objetivo" required>
+                        <option value="">Selecione</option>
+                        <option value="hipertrofia">Hipertrofia</option>
+                        <option value="emagrecimento">Emagrecimento</option>
+                        <option value="manutencao">Manutenção</option>
+                        <option value="forca">Ganho de força</option>
+                    </select>
+
+                </div>
+
+            </fieldset>
+
+
+            <!-- Botões do perfil: "Salvar perfil" grava os dados; "Limpar formulário" apenas esvazia os campos (não apaga o que já foi salvo). -->
+            <div class="form-actions">
+
+                <button type="submit" class="btn-primary">
+                    Salvar perfil
+                </button>
+
+                <button type="reset" class="btn-secondary">
+                    Limpar formulário
+                </button>
+
+            </div>
+
+            <p id="profile-message" aria-live="polite"></p>
+
+        </div>
+
+    </form>
+
+        <!-- Backup dos dados: cartão da tela "Meu perfil" para exportar e importar todos os dados do site em um arquivo .json. -->
+        <div class="form-container">
+
+            <div class="content-card" id="backup-card">
+
+                <h3>Backup dos dados</h3>
+
+                <!-- Explicação: os dados ficam só neste navegador; o backup permite guardá-los ou levá-los a outro navegador/computador. -->
+                <div class="form-group">
+                    <p>Seus dados ficam salvos apenas neste navegador. Exporte um backup para guardá-los ou levá-los para outro navegador ou computador.</p>
+                </div>
+
+                <!-- Botão "Exportar backup": baixa o arquivo gymcore-backup-AAAA-MM-DD.json com todos os dados (tratado em script.js). -->
+                <div class="form-group">
+                    <button type="button" class="btn-primary" id="backup-export-button">
+                        Exportar backup
+                    </button>
+                </div>
+
+                <!-- Campo "Importar backup": escolher um arquivo .json de backup SUBSTITUI os dados atuais, após confirmação. -->
+                <div class="form-group">
+                    <label for="backup-import-file">Importar backup (arquivo .json)</label>
+                    <input type="file" id="backup-import-file" accept="application/json,.json">
+                </div>
+
+                <!-- Mensagem de status do backup (lida por leitores de tela). -->
+                <p id="backup-message" aria-live="polite"></p>
+
+            </div>
+
+        </div>
+
+</section>
+
+
+        <!-- TELA TREINAMENTOS -->
+        <!-- TELA Treinamentos: cadastro dos exercícios da rotina e lista agrupada por divisão. -->
+        <section class="page" id="treinamentos" hidden>
+
+    <div class="section-heading">
+        <h1>Meus treinamentos</h1>
+        <p>Organize suas divisões e exercícios.</p>
+    </div>
+
+    <!-- FORMULÁRIO DE EXERCÍCIOS -->
+
+    <!-- Formulário de exercício da rotina: divisão, grupo muscular, nome, séries, repetições e carga. Serve para cadastrar e editar. -->
+    <form id="workout-form">
+
+        <!-- Grupo de campos do exercício da rotina, com botão e mensagem de status. -->
+        <fieldset class="form-group">
+
+            <legend>Adicionar exercício</legend>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="divisao">Divisão de treino</label>
+
+                    <select id="divisao" required>
+                        <option value="">Selecione</option>
+                        <option value="Treino A">Treino A</option>
+                        <option value="Treino B">Treino B</option>
+                        <option value="Treino C">Treino C</option>
+                        <option value="Treino D">Treino D</option>
+                        <option value="Treino E">Treino E</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="grupo-muscular">Grupo muscular</label>
+
+                    <select id="grupo-muscular" required>
+                        <option value="">Selecione</option>
+                        <option value="Peitoral">Peitoral</option>
+                        <option value="Costas">Costas</option>
+                        <option value="Ombros">Ombros</option>
+                        <option value="Bíceps">Bíceps</option>
+                        <option value="Tríceps">Tríceps</option>
+                        <option value="Quadríceps">Quadríceps</option>
+                        <option value="Posterior">Posterior</option>
+                        <option value="Glúteos">Glúteos</option>
+                        <option value="Panturrilhas">Panturrilhas</option>
+                        <option value="Abdômen">Abdômen</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="exercicio">Nome do exercício</label>
+
+                    <input type="text" id="exercicio"
+                           placeholder="Ex: Supino reto" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="series">Séries</label>
+
+                    <input type="number" id="series"
+                           min="1" max="20" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="repeticoes">Repetições</label>
+
+                    <input type="number" id="repeticoes"
+                           min="1" max="100" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="carga">Carga (kg)</label>
+
+                    <input type="number" id="carga"
+                           min="0" max="1000" step="0.5"
+                           value="0" required>
+                </div>
+
+            </div>
+
+            <!-- Botão que cadastra o exercício (vira "Salvar alterações" durante a edição). -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="workout-submit">
+                    Adicionar exercício
+                </button>
+            </div>
+
+            <p id="workout-message" aria-live="polite"></p>
+
+        </fieldset>
+
+    </form>
+
+
+    <!-- LISTA DE EXERCÍCIOS -->
+
+    <!-- Área da lista "Minha rotina". -->
+    <div class="workout-list-container">
+
+        <h2>Minha rotina</h2>
+
+        <!-- Lista da rotina, desenhada por script.js (agrupada por divisão, com Editar e Excluir). -->
+        <div id="workout-list">
+
+            <!-- Exercícios serão inseridos pelo JavaScript -->
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- TELA CHECKPOINT -->
+        <!-- TELA Checkpoint: registro diário de hábitos e histórico. -->
+        <section class="page" id="checkpoint" hidden>
+
+            <div class="section-heading">
+                <h1>Checkpoint diário</h1>
+                <p>Acompanhe sua rotina e registre suas atividades.</p>
+            </div>
+        
+            <!-- Formulário do registro diário: data, sono, água, energia, treino e observações. Serve para cadastrar e editar. -->
+            <form id="checkpoint-form">
+        
+                <!-- Grupo de campos do checkpoint do dia, com botão e mensagem de status. -->
+                <fieldset class="form-group">
+        
+                    <legend>Registro diário</legend>
+        
+                    <div class="form-grid">
+        
+                        <div class="form-field">
+                            <label for="checkpoint-date">Data</label>
+                            <input type="date" id="checkpoint-date" required>
+                        </div>
+        
+                        <div class="form-field">
+                            <label for="checkpoint-sleep">Horas de sono</label>
+                            <input type="number" id="checkpoint-sleep"
+                                   min="0" max="24" step="0.5" required>
+                        </div>
+        
+                        <div class="form-field">
+                            <label for="checkpoint-water">Consumo de água (litros)</label>
+                            <input type="number" id="checkpoint-water"
+                                   min="0" max="20" step="0.1" required>
+                        </div>
+        
+                        <div class="form-field">
+                            <label for="checkpoint-energy">Nível de energia</label>
+                            <select id="checkpoint-energy" required>
+                                <option value="">Selecione</option>
+                                <option value="Baixo">Baixo</option>
+                                <option value="Moderado">Moderado</option>
+                                <option value="Alto">Alto</option>
+                            </select>
+                        </div>
+        
+                        <div class="form-field">
+                            <label for="checkpoint-training">Treinamento</label>
+                            <select id="checkpoint-training" required>
+                                <option value="">Selecione</option>
+                                <option value="Realizado">Realizado</option>
+                                <option value="Não realizado">Não realizado</option>
+                                <option value="Descanso">Dia de descanso</option>
+                            </select>
+                        </div>
+        
+                    </div>
+        
+                    <div class="form-field">
+                        <label for="checkpoint-notes">Observações</label>
+                        <textarea id="checkpoint-notes"
+                                  placeholder="Como foi seu dia?"></textarea>
+                    </div>
+        
+                    <!-- Botão que salva o registro diário (vira "Salvar alterações" durante a edição). -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary"
+                                id="checkpoint-submit">
+                            Salvar registro
+                        </button>
+                    </div>
+        
+                    <p id="checkpoint-message" aria-live="polite"></p>
+        
+                </fieldset>
+        
+            </form>
+        
+            <!-- Área do histórico diário. -->
+            <div class="workout-list-container">
+                <h2>Histórico diário</h2>
+                <!-- Histórico diário, desenhado por script.js (mais recente primeiro, com Editar e Excluir). -->
+                <div id="checkpoint-list"></div>
+            </div>
+        
+        </section>
+
+
+        <!-- TELA EVOLUÇÃO -->
+        <!-- TELA Evolução: gráfico, cards de variação, formulário de medidas e histórico. -->
+        <section class="page" id="evolucao" hidden>
+
+        <!-- GRÁFICO DE EVOLUÇÃO DO PESO -->
+
+        <!-- Cartão do gráfico de evolução do indicador escolhido. -->
+        <div class="content-card evolution-chart">
+
+            <div class="chart-header">
+                <h3 id="evolution-chart-title">Evolução do peso corporal</h3>
+                <p>Acompanhe a variação do seu peso ao longo do tempo.</p>
+            </div>
+
+            <!-- Seletor do indicador exibido no gráfico e nos cards (peso, peitoral, cintura, braço ou coxa). -->
+            <div class="form-group chart-filter">
+
+                <label for="evolution-metric">Indicador:</label>
+            
+                <select id="evolution-metric">
+                    <option value="peso">Peso corporal</option>
+                    <option value="peitoral">Peitoral</option>
+                    <option value="cintura">Cintura</option>
+                    <option value="braco">Braço</option>
+                    <option value="coxa">Coxa</option>
+                </select>
+            
+            </div>
+
+            <!-- Área do gráfico: o canvas é desenhado por script.js (renderWeightChart). -->
+            <div class="chart-container">
+                <canvas id="weight-chart"></canvas>
+            </div>
+
+        </div>
+
+            <!-- Cabeçalho da seção Evolução Física. -->
+            <div class="section-header">
+                <h2>Evolução Física</h2>
+                <p>Acompanhe seu desenvolvimento corporal.</p>
+            </div>
+        
+            <!-- Evolução — valor inicial, valor atual e variação do indicador escolhido. -->
+            <div class="dashboard-cards">
+        
+                <!-- Card: valor do primeiro registro do indicador escolhido. -->
+                <article class="card">
+                    <h3 id="initial-weight-title">Peso inicial</h3>
+                    <p id="initial-weight">-- kg</p>
+                </article>
+        
+                <!-- Card: valor do último registro do indicador escolhido. -->
+                <article class="card">
+                    <h3 id="current-weight-title">Peso atual</h3>
+                    <p id="current-weight">-- kg</p>
+                </article>
+        
+                <!-- Card: diferença entre o último e o primeiro registro. -->
+                <article class="card">
+                    <h3 id="weight-variation-title">Variação de peso</h3>
+                    <p id="weight-variation">-- kg</p>
+                </article>
+        
+            </div>
+        
+            <!-- Evolução — cartão "Novo registro" (formulário de peso e medidas). -->
+            <div class="content-card">
+        
+                <h3>Novo registro</h3>
+        
+                <!-- Formulário de evolução: data, peso, medidas opcionais e observações. Serve para cadastrar e editar. -->
+                <form id="evolution-form">
+        
+                    <div class="form-group">
+                        <label for="evolution-date">Data</label>
+                        <input type="date" id="evolution-date" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="evolution-weight">Peso (kg)</label>
+                        <input type="number" id="evolution-weight"
+                            step="0.1" min="0" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="evolution-chest">Peitoral (cm)</label>
+                        <input type="number" id="evolution-chest"
+                            step="0.1" min="0">
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="evolution-waist">Cintura (cm)</label>
+                        <input type="number" id="evolution-waist"
+                            step="0.1" min="0">
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="evolution-arm">Braço (cm)</label>
+                        <input type="number" id="evolution-arm"
+                            step="0.1" min="0">
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="evolution-thigh">Coxa (cm)</label>
+                        <input type="number" id="evolution-thigh"
+                            step="0.1" min="0">
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="evolution-notes">Observações</label>
+                        <textarea id="evolution-notes"
+                            placeholder="Descreva sua evolução..."></textarea>
+                    </div>
+        
+                    <button type="submit" id="evolution-submit">
+                        Salvar registro
+                    </button>
+        
+                    <p id="evolution-message"></p>
+        
+                </form>
+        
+            </div>
+        
+            <!-- Evolução — cartão "Histórico de evolução". -->
+            <div class="content-card">
+        
+                <h3>Histórico de evolução</h3>
+        
+                <!-- Histórico de evolução, desenhado por script.js (mais recente primeiro, com Editar e Excluir). -->
+                <div id="evolution-history">
+                    <p class="empty-message">
+                        Nenhum registro de evolução encontrado.
+                    </p>
+                </div>
+        
+            </div>
+        
+        </section>
+
+
+        <!-- TELA NUTRIÇÃO -->
+        <!-- TELA Nutrição: totais do dia, metas diárias, registro de alimentos e histórico por data. -->
+        <section class="page" id="nutricao" hidden>
+
+            <!-- Cabeçalho da tela Nutrição. -->
+            <div class="section-header">
+                <h2>Nutrição</h2>
+                <p>Monitore sua alimentação e acompanhe seus macros.</p>
+            </div>
+        
+            <!-- INDICADORES NUTRICIONAIS -->
+        
+            <!-- Nutrição — totais do dia consultado em relação às metas. -->
+            <div class="dashboard-cards">
+        
+                <!-- Card: calorias consumidas / meta no dia consultado. -->
+                <article class="card">
+                    <h3>Calorias consumidas</h3>
+                    <p id="nutrition-calories">0 kcal</p>
+                </article>
+        
+                <!-- Card: proteínas consumidas / meta no dia consultado. -->
+                <article class="card">
+                    <h3>Proteínas</h3>
+                    <p id="nutrition-protein">0 g</p>
+                </article>
+        
+                <!-- Card: carboidratos consumidos / meta no dia consultado. -->
+                <article class="card">
+                    <h3>Carboidratos</h3>
+                    <p id="nutrition-carbs">0 g</p>
+                </article>
+        
+                <!-- Card: gorduras consumidas / meta no dia consultado. -->
+                <article class="card">
+                    <h3>Gorduras</h3>
+                    <p id="nutrition-fats">0 g</p>
+                </article>
+        
+            </div>
+        
+        
+            <!-- METAS NUTRICIONAIS -->
+        
+            <!-- Nutrição — cartão "Metas diárias". -->
+            <div class="content-card">
+        
+                <h3>Metas diárias</h3>
+        
+                <!-- Formulário das metas diárias (calorias, proteínas, carboidratos e gorduras). -->
+                <form id="nutrition-goal-form">
+        
+                    <div class="form-group">
+                        <label for="goal-calories">Meta de calorias (kcal)</label>
+                        <input type="number" id="goal-calories"
+                            min="1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="goal-protein">Meta de proteínas (g)</label>
+                        <input type="number" id="goal-protein"
+                            min="1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="goal-carbs">Meta de carboidratos (g)</label>
+                        <input type="number" id="goal-carbs"
+                            min="1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="goal-fats">Meta de gorduras (g)</label>
+                        <input type="number" id="goal-fats"
+                            min="1" required>
+                    </div>
+        
+                    <button type="submit">
+                        Salvar metas
+                    </button>
+        
+                    <p id="nutrition-goal-message"></p>
+        
+                </form>
+        
+            </div>
+        
+        
+            <!-- CADASTRO DE REFEIÇÕES -->
+        
+            <!-- Nutrição — cartão "Registrar alimentação". -->
+            <div class="content-card">
+        
+                <h3>Registrar alimentação</h3>
+        
+                <!-- Formulário de alimento: data, refeição, alimento, quantidade, calorias e macros. Serve para cadastrar e editar. -->
+                <form id="nutrition-form">
+        
+                    <div class="form-group">
+                        <label for="nutrition-date">Data</label>
+                        <input type="date" id="nutrition-date" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="meal-type">Refeição</label>
+        
+                        <select id="meal-type" required>
+                            <option value="">Selecione</option>
+                            <option value="Café da manhã">Café da manhã</option>
+                            <option value="Lanche da manhã">Lanche da manhã</option>
+                            <option value="Almoço">Almoço</option>
+                            <option value="Lanche da tarde">Lanche da tarde</option>
+                            <option value="Pré-treino">Pré-treino</option>
+                            <option value="Pós-treino">Pós-treino</option>
+                            <option value="Jantar">Jantar</option>
+                            <option value="Ceia">Ceia</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="food-name">Alimento</label>
+                        <input type="text" id="food-name"
+                            placeholder="Ex: Arroz branco" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="food-quantity">Quantidade (g)</label>
+                        <input type="number" id="food-quantity"
+                            min="0.1" step="0.1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="food-calories">Calorias (kcal)</label>
+                        <input type="number" id="food-calories"
+                            min="0" step="0.1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="food-protein">Proteínas (g)</label>
+                        <input type="number" id="food-protein"
+                            min="0" step="0.1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="food-carbs">Carboidratos (g)</label>
+                        <input type="number" id="food-carbs"
+                            min="0" step="0.1" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="food-fats">Gorduras (g)</label>
+                        <input type="number" id="food-fats"
+                            min="0" step="0.1" required>
+                    </div>
+        
+                    <button type="submit" id="nutrition-submit">
+                        Registrar alimento
+                    </button>
+        
+                    <p id="nutrition-message"></p>
+        
+                </form>
+        
+            </div>
+        
+        
+            <!-- HISTÓRICO ALIMENTAR -->
+        
+            <!-- Nutrição — cartão "Histórico alimentar" com filtro por data. -->
+            <div class="content-card">
+        
+                <h3>Histórico alimentar</h3>
+        
+                <div class="form-group">
+        
+                    <label for="nutrition-filter-date">
+                        Consultar data
+                    </label>
+        
+                    <input type="date" id="nutrition-filter-date">
+        
+                </div>
+        
+                <!-- Histórico alimentar da data consultada, desenhado por script.js. -->
+                <div id="nutrition-history">
+        
+                    <p class="empty-message">
+                        Nenhum alimento registrado.
+                    </p>
+        
+                </div>
+        
+            </div>
+        
+        </section>
+
+
+        <!-- TELA BIBLIOTECA -->
+        <!-- TELA Biblioteca: cadastro e consulta de exercícios por grupo muscular. -->
+        <section class="page" id="biblioteca" hidden>
+
+            <!-- Cabeçalho da tela Biblioteca. -->
+            <div class="section-header">
+                <h2>Biblioteca de Exercícios</h2>
+                <p>Organize e consulte seus exercícios.</p>
+            </div>
+        
+            <!-- Biblioteca — cartão "Cadastrar exercício". -->
+            <div class="content-card">
+        
+                <h3>Cadastrar exercício</h3>
+        
+                <!-- Formulário de exercício da biblioteca: nome, grupo muscular e descrição. Serve para cadastrar e editar. -->
+                <form id="exercise-form">
+        
+                    <div class="form-group">
+                        <label for="exercise-name">Nome do exercício</label>
+                        <input type="text" id="exercise-name" required>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="exercise-group">Grupo muscular</label>
+        
+                        <select id="exercise-group" required>
+                            <option value="">Selecione</option>
+                            <option value="Peitoral">Peitoral</option>
+                            <option value="Costas">Costas</option>
+                            <option value="Ombros">Ombros</option>
+                            <option value="Bíceps">Bíceps</option>
+                            <option value="Tríceps">Tríceps</option>
+                            <option value="Quadríceps">Quadríceps</option>
+                            <option value="Posterior">Posterior</option>
+                            <option value="Glúteos">Glúteos</option>
+                            <option value="Panturrilhas">Panturrilhas</option>
+                            <option value="Abdômen">Abdômen</option>
+                        </select>
+                    </div>
+        
+                    <div class="form-group">
+                        <label for="exercise-description">Descrição</label>
+                        <textarea id="exercise-description"
+                            placeholder="Descreva a execução do exercício..."></textarea>
+                    </div>
+        
+                    <button type="submit" id="exercise-submit">
+                        Cadastrar exercício
+                    </button>
+        
+                    <p id="exercise-message"></p>
+        
+                </form>
+        
+            </div>
+        
+            <!-- Biblioteca — cartão "Exercícios cadastrados" com filtro por grupo. -->
+            <div class="content-card">
+        
+                <h3>Exercícios cadastrados</h3>
+        
+                <div class="form-group">
+                    <label for="exercise-filter">Filtrar por grupo muscular</label>
+        
+                    <!-- Filtro da lista de exercícios por grupo muscular. -->
+                    <select id="exercise-filter">
+                        <option value="">Todos os grupos</option>
+                        <option value="Peitoral">Peitoral</option>
+                        <option value="Costas">Costas</option>
+                        <option value="Ombros">Ombros</option>
+                        <option value="Bíceps">Bíceps</option>
+                        <option value="Tríceps">Tríceps</option>
+                        <option value="Quadríceps">Quadríceps</option>
+                        <option value="Posterior">Posterior</option>
+                        <option value="Glúteos">Glúteos</option>
+                        <option value="Panturrilhas">Panturrilhas</option>
+                        <option value="Abdômen">Abdômen</option>
+                    </select>
+                </div>
+        
+                <!-- Lista de exercícios cadastrados, desenhada por script.js. -->
+                <div id="exercise-list">
+                    <p class="empty-message">
+                        Nenhum exercício cadastrado.
+                    </p>
+                </div>
+        
+            </div>
+        
+        </section>
+
+    </main>
+
+
+    <!-- Lógica do site (navegação, gravação no localStorage, cálculos e gráfico). -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
