@@ -28,7 +28,7 @@ window.GymCoreApi = (function () {
     function sincronizar(chave, valor) {
         fetch("/api/colecoes/" + encodeURIComponent(chave), {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-GymCore-Cliente": "web" },
             body: JSON.stringify(valor)
         }).then(function (resposta) {
             if (!resposta.ok) avisarFalha();
@@ -58,7 +58,7 @@ window.GymCoreApi = (function () {
         Object.assign(cache, dados);
         fetch("/api/backup", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-GymCore-Cliente": "web" },
             body: JSON.stringify({ app: "GYM CORE", formato: 1, dados: dados })
         }).then(function (resposta) {
             if (!resposta.ok) avisarFalha();
@@ -94,7 +94,7 @@ window.GymCoreApi = (function () {
         console.info("GYM CORE: migrando dados antigos do localStorage para o banco.");
         return fetch("/api/backup", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-GymCore-Cliente": "web" },
             body: JSON.stringify({ app: "GYM CORE", formato: 1, dados: dadosAntigos })
         }).then(function () {
             return fetch("/api/estado").then(function (r) { return r.json(); });
@@ -102,19 +102,24 @@ window.GymCoreApi = (function () {
     }
 
     function carregar() {
-        return fetch("/api/estado")
+        return fetch("/api/auth/eu")
             .then(function (resposta) {
-                if (!resposta.ok) throw new Error("Servidor respondeu " + resposta.status);
-                return resposta.json();
+                if (!resposta.ok) return null; // sem login: tela de acesso aparece
+                return fetch("/api/estado").then(function (r) {
+                    if (!r.ok) throw new Error("Servidor respondeu " + r.status);
+                    return r.json();
+                });
             })
-            .then(migrarLocalStorageSeNecessario)
+            .then(function (estado) {
+                if (estado === null) return {};
+                return migrarLocalStorageSeNecessario(estado);
+            })
             .then(function (estado) {
                 Object.assign(cache, estado);
                 return estado;
             })
             .catch(function (erro) {
                 console.warn("GYM CORE: não foi possível carregar os dados do servidor.", erro);
-                avisarFalha();
                 return {};
             });
     }

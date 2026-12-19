@@ -1640,3 +1640,43 @@ body {
     }
 
 }
+/* ===== v2: login, usuário no menu, Meus alunos, Usuários ===== */
+body.sem-login .sidebar, body.sem-login .main-content { visibility: hidden; }
+.auth-screen { position: fixed; inset: 0; z-index: 100; display: flex;
+  align-items: flex-start; justify-content: center; padding: 20px;
+  overflow-y: auto;
+  background: radial-gradient(circle at top, #243018 0, #111315 55%); }
+.auth-screen[hidden] { display: none; }
+.auth-card { width: 100%; max-width: 400px; margin: auto 0; background: #202428;
+  border: 1px solid #30363B; border-radius: 16px; padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.auth-logo { width: 72px; display: block; margin: 0 auto 8px; }
+.auth-card h1 { text-align: center; letter-spacing: 2px; font-size: 26px; }
+.auth-sub { text-align: center; color: #A1A1AA; margin: 8px 0 20px; }
+.auth-erro { color: #FCA5A5; min-height: 1.2em; margin-bottom: 12px; font-size: 14px; }
+.auth-form { display: flex; flex-direction: column; gap: 8px; }
+.auth-form[hidden] { display: none; }
+.auth-form label { font-size: 14px; color: #D4D4D8; margin-top: 6px; }
+.auth-form input, .auth-form select { background: #111315; color: #F4F4F5;
+  border: 1px solid #3F454D; border-radius: 8px; padding: 12px; font-size: 15px; }
+.auth-form input:focus, .auth-form select:focus { outline: 2px solid #A3E635; border-color: transparent; }
+.auth-botao { margin-top: 16px; background: #A3E635; color: #111315; border: none;
+  border-radius: 8px; padding: 13px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.auth-botao:hover { background: #BEF264; }
+.auth-troca { text-align: center; color: #A1A1AA; margin-top: 14px; font-size: 14px; }
+.auth-link { background: none; border: none; color: #A3E635; cursor: pointer;
+  font-size: 14px; font-weight: 700; padding: 0; }
+.usuario-nome { color: #F4F4F5; font-weight: 700; font-size: 14px; }
+.usuario-codigo { color: #A3E635; word-break: break-all; }
+.btn-sair { margin: 8px 0; background: #30363B; color: #F4F4F5; border: none;
+  border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.btn-sair:hover { background: #3F454D; color: #FCA5A5; }
+.alunos-form { background: #202428; border: 1px solid #30363B; border-radius: 12px;
+  padding: 20px; margin-bottom: 20px; max-width: 560px; }
+.lista-alunos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.aluno-card { background: #202428; border: 1px solid #30363B; border-radius: 12px; padding: 18px; }
+.aluno-card h3 { color: #A3E635; margin-bottom: 6px; }
+.aluno-card p { color: #D4D4D8; font-size: 14px; margin: 4px 0; }
+.usuarios-tabela { width: 100%; border-collapse: collapse; background: #202428; border-radius: 12px; overflow: hidden; }
+.usuarios-tabela th, .usuarios-tabela td { text-align: left; padding: 12px; border-bottom: 1px solid #30363B; font-size: 14px; }
+.usuarios-tabela th { color: #A3E635; }

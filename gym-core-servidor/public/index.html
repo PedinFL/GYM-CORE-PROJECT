@@ -11,7 +11,42 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="sem-login">
+    <!-- TELA DE ACESSO (login/cadastro) — cobre o app até entrar -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <img src="assets/gym-core-logo.svg" alt="GYM CORE" class="auth-logo">
+            <h1>GYM CORE</h1>
+            <p class="auth-sub">Entre para continuar sua evolução.</p>
+            <p id="auth-erro" class="auth-erro" hidden></p>
+            <form id="form-login" class="auth-form">
+                <label for="login-email">E-mail</label>
+                <input id="login-email" type="email" autocomplete="email" required>
+                <label for="login-senha">Senha</label>
+                <input id="login-senha" type="password" autocomplete="current-password" required>
+                <button type="submit" class="auth-botao">Entrar</button>
+                <p class="auth-troca">Ainda não tem conta?
+                    <button type="button" id="auth-ir-cadastro" class="auth-link">Criar conta</button></p>
+            </form>
+            <form id="form-cadastro" class="auth-form" hidden>
+                <label for="cadastro-nome">Nome completo</label>
+                <input id="cadastro-nome" type="text" autocomplete="name" required>
+                <label for="cadastro-email">E-mail</label>
+                <input id="cadastro-email" type="email" autocomplete="email" required>
+                <label for="cadastro-senha">Senha (mínimo 8 caracteres)</label>
+                <input id="cadastro-senha" type="password" autocomplete="new-password" minlength="8" required>
+                <label for="cadastro-papel">Tipo de conta</label>
+                <select id="cadastro-papel">
+                    <option value="aluno">Aluno</option>
+                    <option value="personal">Personal</option>
+                </select>
+                <button type="submit" class="auth-botao">Criar conta e entrar</button>
+                <p class="auth-troca">Já tem conta?
+                    <button type="button" id="auth-ir-login" class="auth-link">Entrar</button></p>
+            </form>
+        </div>
+    </div>
+
 
     <!-- MENU LATERAL -->
     <!-- Menu lateral fixo: logo, botões de navegação e versão. No celular vira uma barra horizontal no topo. -->
@@ -65,11 +100,23 @@
                 Biblioteca
             </button>
 
+            <button class="menu-item" data-view="alunos" id="menu-alunos" hidden>
+                Meus alunos
+            </button>
+
+            <button class="menu-item" data-view="usuarios" id="menu-usuarios" hidden>
+                Usuários
+            </button>
+
         </nav>
 
         <!-- Rodapé do menu: versão do sistema. -->
         <div class="sidebar-footer">
-            <p>GYM CORE v1.0</p>
+            <p id="usuario-nome" class="usuario-nome"></p>
+            <p id="usuario-papel"></p>
+            <p id="usuario-codigo" class="usuario-codigo"></p>
+            <button id="btn-sair" class="btn-sair" type="button">Sair</button>
+            <p>GYM CORE v2.0</p>
         </div>
 
     </aside>
@@ -1154,10 +1201,41 @@
         
         </section>
 
+
+        <!-- TELA Meus alunos (personal) -->
+        <section class="page" id="alunos" hidden>
+            <div class="home-section-title"><h2>Meus alunos</h2><p id="alunos-contador"></p></div>
+            <p id="alunos-mensagem" class="auth-erro"></p>
+            <form id="form-vincular" class="auth-form alunos-form">
+                <h3>Vincular aluno pelo código</h3>
+                <p>O aluno encontra o código no menu lateral dele.</p>
+                <label for="vincular-codigo">Código de vínculo do aluno</label>
+                <input id="vincular-codigo" type="text" maxlength="20" required>
+                <button type="submit" class="auth-botao">Vincular aluno</button>
+            </form>
+            <form id="form-novo-aluno" class="auth-form alunos-form">
+                <h3>Cadastrar novo aluno</h3>
+                <label for="novo-aluno-nome">Nome do aluno</label>
+                <input id="novo-aluno-nome" type="text" required>
+                <label for="novo-aluno-email">E-mail do aluno</label>
+                <input id="novo-aluno-email" type="email" required>
+                <label for="novo-aluno-senha">Senha temporária (mínimo 8 caracteres)</label>
+                <input id="novo-aluno-senha" type="password" minlength="8" required>
+                <button type="submit" class="auth-botao">Cadastrar e vincular</button>
+            </form>
+            <div id="lista-alunos" class="lista-alunos"></div>
+        </section>
+
+        <!-- TELA Usuários (admin) -->
+        <section class="page" id="usuarios" hidden>
+            <div class="home-section-title"><h2>Usuários</h2><p>Contas cadastradas no GYM CORE.</p></div>
+            <div id="lista-usuarios"></div>
+        </section>
     </main>
 
 
     <!-- Lógica do site (navegação, gravação no localStorage, cálculos e gráfico). -->
+    <script src="auth.js"></script>
     <script src="api.js"></script>
     <script src="script.js"></script>
 

@@ -1,148 +1,154 @@
-# GYM CORE — versão com banco de dados e servidor local
+# GYM CORE v2 — login com níveis de acesso
 
-Esta é a versão do GYM CORE que grava os dados num **banco de dados SQLite**
-(arquivo `gymcore.db`) em vez do `localStorage` do navegador. As telas são as
-mesmas; por baixo, um servidor local em Node.js serve o site e uma API que
-lê/grava no banco.
+Versão com **cadastro e login (e-mail e senha)** e três papéis:
 
-Não precisa instalar nenhuma biblioteca: o servidor usa só módulos nativos
-do Node.js (`node:http` e `node:sqlite`).
+- **Aluno** — usa o sistema normalmente (perfil, treinos, checkpoint,
+  evolução, nutrição, biblioteca) e só enxerga os próprios dados.
+- **Personal** — além da própria área, tem a tela **Meus alunos**:
+  acompanha (somente leitura) os alunos vinculados, com resumo de
+  nutrição do dia, última evolução, treinos e checkpoints.
+  No plano gratuito, pode vincular **até 4 alunos** (limite aplicado
+  no servidor).
+- **Admin** — tela **Usuários** com a lista de contas. Admin não se
+  cadastra pela tela; é criado pela linha de comando (ver abaixo).
 
-## Como rodar no Windows (passo a passo)
+Continua sem dependências: só Node.js nativo (`node:http`, `node:sqlite`,
+`node:crypto`). Requer Node.js 22.5+ (LTS atual).
 
-1. **Instale o Node.js** (versão 22 ou mais nova, a "LTS"):
-   https://nodejs.org/pt-br/download — baixe o instalador para Windows e
-   avance com as opções padrão.
-   Para conferir se instalou, abra o Prompt de Comando e digite:
-   ```
-   node --version
-   ```
-   Deve aparecer algo como `v22.x.x` ou `v24.x.x`.
-2. **Descompacte** o arquivo `gym-core-com-banco.zip` numa pasta sua,
-   por exemplo `Documentos\GYM CORE`.
-3. **Inicie o servidor**: dê dois cliques em **`iniciar.bat`**
-   (ou abra o Prompt de Comando dentro da pasta e rode `node server.js`).
-   Uma janela preta vai abrir mostrando que o GYM CORE está rodando.
-   **Deixe essa janela aberta** enquanto usa o sistema.
-4. **Abra o navegador** em: http://localhost:3000
-5. Para **parar**, feche a janela preta ou aperte `Ctrl+C` nela.
+## Como atualizar a partir da v1 (mantendo seus dados)
 
-Na primeira execução o arquivo `gymcore.db` é criado automaticamente na
-mesma pasta do `server.js`. É nele que ficam todos os dados.
+1. Pare o servidor da v1 (feche a janela / `Ctrl+C`).
+2. Faça uma cópia de segurança do arquivo **`gymcore.db`** da v1.
+3. Descompacte `gym-core-v2-login.zip` numa pasta nova.
+4. **Copie o `gymcore.db` da v1 para dentro da pasta nova**, ao lado do
+   `server.js` da v2.
+5. Inicie com `node server.js` (ou `iniciar.bat`) e abra
+   http://localhost:3000
+6. **Crie a primeira conta** na tela de cadastro. Importante: os dados
+   que já existiam no banco da v1 (sem dono) são atribuídos
+   automaticamente a essa primeira conta. Então cadastre-se primeiro
+   com a sua conta de dono dos dados antigos.
+7. Pronto: suas telas e dados continuam lá, agora atrás de login.
 
-> **Vindo da versão antiga?** Se você já usava o GYM CORE no mesmo navegador
-> (dados no `localStorage`) e o banco novo estiver vazio, o sistema migra
-> seus dados antigos automaticamente na primeira abertura. Também continua
-> valendo o backup em JSON: em **Meu perfil → Exportar/Importar backup**,
-> o arquivo gerado na versão antiga pode ser importado nesta, e vice-versa.
+A migração das tabelas é automática na primeira execução da v2 e não
+apaga nada. Se algo der errado, volte o `gymcore.db` da cópia de
+segurança e rode a v1 de novo.
 
-## Backup dos dados
+## Como rodar do zero
 
-- **Jeito mais simples:** com o servidor parado, copie o arquivo
-  `gymcore.db` para outro lugar (pendrive, nuvem etc.). Para restaurar,
-  coloque a cópia de volta na pasta com o mesmo nome.
-- **Pelo sistema:** em Meu perfil, "Exportar backup" baixa um JSON com
-  todos os dados; "Importar backup" restaura a partir dele.
+1. Instale o Node.js LTS: https://nodejs.org/pt-br/download
+2. Descompacte o ZIP.
+3. `node server.js` na pasta (ou dois cliques em `iniciar.bat`).
+   Se o Windows bloquear o `.bat` baixado da internet, rode pelo
+   terminal: abra a pasta, clique na barra de endereço, digite `cmd`,
+   Enter, e depois `node server.js`.
+4. Abra http://localhost:3000 e crie sua conta.
 
-## Estrutura do projeto
+## Fluxos de vínculo personal × aluno
+
+Duas formas, as duas respeitando o limite de 4 alunos grátis:
+
+- **Aluno se cadastra sozinho** e mostra ao personal o **código de
+  vínculo** que aparece no menu lateral dele. O personal digita esse
+  código em **Meus alunos → Vincular aluno pelo código**.
+- **Personal cadastra o aluno** em **Meus alunos → Cadastrar novo
+  aluno**, com uma senha temporária que ele passa ao aluno.
+
+## Criar o administrador
+
+Admin não é criado pela tela (de propósito). No terminal, na pasta do
+projeto:
 
 ```
-gym-core-com-banco/
-├── server.js        Servidor + API + criação do banco (Node nativo)
-├── iniciar.bat      Atalho para iniciar no Windows (dois cliques)
+set GYMCORE_ADMIN_SENHA=sua-senha-forte
+node server.js --criar-admin voce@email.com "Seu Nome"
+```
+
+(No PowerShell: `$env:GYMCORE_ADMIN_SENHA="sua-senha-forte"` antes do
+comando.) Se o e-mail já tiver conta, ela é promovida a admin e a
+senha é atualizada. Depois é só entrar normalmente pela tela de login.
+
+## Estrutura e banco
+
+```
+gym-core-v2-login/
+├── server.js        Servidor + API + login + migração automática
+├── iniciar.bat      Atalho Windows (opcional)
 ├── gymcore.db       Banco SQLite (criado na 1ª execução; não vem no ZIP)
-├── README.md        Este arquivo
-├── .gitignore       Impede versionar o banco e backups
-└── public/          Frontend (suas telas, sem mudança visual)
-    ├── index.html
+├── README.md
+├── .gitignore       Não versionar banco/backups/segredos
+└── public/
+    ├── index.html   Telas + tela de acesso + Meus alunos + Usuários
     ├── style.css
-    ├── script.js    Sua lógica, com a camada de dados trocada no final
-    ├── api.js       Nova camada: cache + sincronização com a API
+    ├── script.js    Lógica original das telas
+    ├── api.js       Camada de dados (só carrega após login)
+    ├── auth.js      Login/cadastro, sessão, Meus alunos, Usuários
     └── assets/
 ```
 
-## Banco de dados (tabelas)
-
-| Tabela | O que guarda |
-|---|---|
-| `perfil` | Ficha única do Meu perfil |
-| `treinos` | Exercícios da rotina (divisão, grupo, séries, repetições, carga) |
-| `checkpoints` | Rotina diária (sono, água, energia, treino do dia) |
-| `evolucao` | Medidas corporais (peso, peitoral, cintura, braço, coxa) |
-| `exercicios_biblioteca` | Exercícios cadastrados na Biblioteca |
-| `metas_nutricao` | Metas diárias de calorias e macros |
-| `nutricao_registros` | Alimentos registrados por data/refeição |
-| `usuarios` | **Preparação** para a nova fase: papel `aluno`/`personal`/`admin`, campo `senha_hash` |
-| `vinculos_personal_aluno` | **Preparação**: qual personal acompanha qual aluno |
-
-As tabelas de dados já têm coluna `usuario_id` (ainda vazia) para, na nova
-fase, cada registro pertencer a um aluno. **Atenção:** login/autenticação
-ainda **não** está implementado — as tabelas `usuarios` e
-`vinculos_personal_aluno` são só a preparação da estrutura. Quando o login
-for feito, a senha deve ser guardada **apenas como hash** (ex.: bcrypt ou
-argon2) no campo `senha_hash`, nunca em texto puro.
+Tabelas: `usuarios` (papel, `senha_hash`, `codigo_vinculo`), `sessoes`
+(hash do token, expiração), `vinculos_personal_aluno`, e as de dados
+(`perfil`, `metas_nutricao`, `treinos`, `checkpoints`, `evolucao`,
+`exercicios_biblioteca`, `nutricao_registros`) — todas com `usuario_id`
+do dono; a autorização é conferida no servidor em toda rota.
 
 ## API (resumo)
 
-| Método e rota | O que faz |
+| Rota | Quem pode |
 |---|---|
-| `GET /api/saude` | Diz se o servidor está no ar |
-| `GET /api/estado` | Todos os dados no formato que o frontend usa |
-| `PUT /api/colecoes/<chave>` | Substitui uma coleção (usado pelo frontend ao salvar) |
-| `GET/PUT /api/perfil` | Lê/grava o perfil |
-| `GET/PUT /api/nutricao/metas` | Lê/grava as metas de nutrição |
-| `GET/POST /api/treinos` · `PUT/DELETE /api/treinos/<id>` | CRUD de treinos |
-| `GET/POST /api/checkpoints` · `PUT/DELETE /api/checkpoints/<id>` | CRUD de checkpoints |
-| `GET/POST /api/evolucao` · `PUT/DELETE /api/evolucao/<id>` | CRUD de evolução |
-| `GET/POST /api/exercicios` · `PUT/DELETE /api/exercicios/<id>` | CRUD da biblioteca |
-| `GET/POST /api/nutricao` · `PUT/DELETE /api/nutricao/<id>` | CRUD de alimentos |
-| `GET /api/backup` · `POST /api/backup` | Exporta/importa o backup JSON do sistema |
+| `POST /api/auth/cadastro` · `POST /api/auth/login` | Público (aluno/personal) |
+| `GET /api/auth/eu` · `POST /api/auth/logout` | Logado |
+| `GET /api/estado`, `/api/colecoes/*`, CRUDs, `/api/backup` | Logado, só os próprios dados |
+| `GET/POST /api/personal/alunos`, `POST /api/personal/vincular`, `GET /api/personal/alunos/<id>/estado` | Personal (alunos vinculados) |
+| `GET /api/admin/usuarios` | Admin |
 
-## Segurança
+## Segurança — o que já está protegido
 
-Esta versão foi feita para **uso local, no seu próprio computador**:
+- **Senhas** com hash forte `scrypt` e salt único por usuário
+  (comparação em tempo constante). Senha nunca é guardada nem
+  registrada em texto puro.
+- **Sessão** com token aleatório de 32 bytes; no banco fica só o
+  **hash** do token. Cookie `HttpOnly` + `SameSite=Lax` (e `Secure`
+  quando atrás de HTTPS), expiração de 7 dias e logout que invalida
+  a sessão no servidor.
+- **Autorização no servidor**: o dono dos dados vem sempre da sessão,
+  nunca de um `usuario_id` mandado pelo navegador. Aluno não acessa
+  dados de outro aluno; personal só lê alunos vinculados.
+- **Limite de 4 alunos** aplicado no servidor, não só na tela.
+- **Rate limit de login**: 5 falhas bloqueiam novas tentativas por
+  15 minutos (por IP + e-mail). Erro de login é genérico e não revela
+  se o e-mail existe.
+- **CSRF**: escritas da API exigem um header customizado
+  (`X-GymCore-Cliente`), combinado ao cookie `SameSite=Lax`.
+- Proteções herdadas da v1: servidor só em `127.0.0.1`, prepared
+  statements em todo SQL, validação e limite de tamanho dos dados,
+  headers de segurança, bloqueio de path traversal, banco e código do
+  servidor nunca servidos pelo navegador, erros sem detalhe interno.
+- Sem segredos no código; `.gitignore` exclui `*.db`, backups e `.env`.
 
-- O servidor escuta **somente em `127.0.0.1`** (o próprio computador).
-  Ele não fica visível para outros aparelhos da sua rede Wi-Fi, a menos
-  que você mude a variável `HOST` de propósito — o servidor avisa no
-  console se isso acontecer.
-- **Não exponha esta versão na internet** (não abra a porta 3000 no
-  roteador, não coloque num servidor público como está). Ainda não há
-  login: quem alcança a página alcança os dados.
-- Todas as consultas SQL usam **prepared statements** (valores sempre
-  como parâmetros, nunca concatenados no texto da consulta).
-- A API valida os dados recebidos: limite de tamanho (5 MB), só aceita
-  JSON nas escritas, rejeita campos inesperados e tipos errados.
-- Arquivos estáticos só são servidos de dentro da pasta `public/`, com
-  proteção contra path traversal; o banco `gymcore.db`, o `server.js` e
-  arquivos ocultos **nunca** são entregues pelo navegador.
-- Respostas levam headers de segurança (`Content-Security-Policy`,
-  `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) e
-  erros internos não vazam detalhes para o cliente.
-- Não há senhas nem segredos no código. O `.gitignore` já exclui o
-  banco (`*.db`) e backups para você não subir dados pessoais ao GitHub.
+## O que ainda falta antes de publicar na internet
 
-### Antes de publicar na internet (nova fase)
+Esta versão é para **uso local/desenvolvimento**. Antes de colocar
+personal e alunos reais num servidor público:
 
-Quando o sistema for para a nuvem, com personal e alunos, é preciso,
-no mínimo:
+1. **HTTPS** em tudo (proxy reverso com certificado, ex.: Caddy/Nginx)
+   e `COOKIE_SECURE=1`.
+2. **Recuperação de senha** por e-mail e confirmação de e-mail no
+   cadastro; troca de senha pelo próprio usuário.
+3. **LGPD**: consentimento, finalidade, exportação e exclusão dos
+   dados do aluno; dados de saúde/alimentação são sensíveis.
+4. **Backup automático** do banco fora do servidor e teste de
+   restauração.
+5. Trocar o SQLite por um banco de servidor (ex.: PostgreSQL) quando
+   houver muitos usuários simultâneos, e revisar limites/planos pagos
+   (o limite de 4 alunos hoje é fixo no código).
+6. Manter Node.js e sistema operacional atualizados.
 
-1. **HTTPS** em tudo (certificado TLS), nunca HTTP puro.
-2. **Autenticação** de verdade: senhas com hash forte (bcrypt/argon2),
-   sessões ou tokens seguros, recuperação de senha.
-3. **Autorização por papel**: aluno só vê os próprios dados; personal só
-   vê os alunos vinculados a ele — conferido no servidor em toda rota,
-   nunca confiando no que o navegador manda.
-4. **LGPD**: dados de saúde e alimentação são sensíveis — consentimento
-   claro, finalidade definida, exportação e exclusão dos dados do aluno.
-5. **Backup automático** do banco fora do servidor, e atualizações de
-   segurança do Node.js e do sistema operacional em dia.
+## Limitações honestas desta versão
 
-## Próximos passos sugeridos
-
-1. Subir esta mesma estrutura para a nuvem (ex.: um servidor com Node.js
-   e o banco migrado para PostgreSQL) quando começar a fase multiusuário.
-2. Implementar login e papéis (aluno/personal) usando as tabelas já
-   preparadas.
-3. Automatizar a nutrição: busca de alimentos (tabela TACO), código de
-   barras (Open Food Facts) e, depois, registro por foto.
+- Sem recuperação/troca de senha pela tela (admin redefine pela linha
+  de comando).
+- Personal acompanha em **somente leitura**; ainda não edita treino ou
+  metas do aluno.
+- Sem planos pagos/propagandas ainda — só o limite gratuito de 4 alunos.
+- Sessões e rate limit são locais ao servidor (adequado ao uso atual).
