@@ -1033,8 +1033,10 @@
         
                     <div class="form-group">
                         <label for="food-name">Alimento</label>
-                        <input type="text" id="food-name"
-                            placeholder="Ex: Arroz branco" required>
+                        <input type="text" id="food-name" autocomplete="off"
+                            placeholder="Ex: Arroz branco — comece a digitar" required>
+                        <ul id="food-suggestions" class="food-suggestions" hidden></ul>
+                        <p id="food-search-note" class="food-search-note"></p>
                     </div>
         
                     <div class="form-group">
@@ -1237,6 +1239,7 @@
     <!-- Lógica do site (navegação, gravação no localStorage, cálculos e gráfico). -->
     <script src="auth.js"></script>
     <script src="api.js"></script>
+    <script src="alimentos.js"></script>
     <script src="script.js"></script>
 
 </body>

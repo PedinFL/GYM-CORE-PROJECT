@@ -1,3 +1,26 @@
+# GYM CORE v3 — login + busca de alimentos
+
+Novidade da v3: na tela **Nutrição**, ao digitar o nome do alimento,
+aparecem sugestões (autocompletar) de duas fontes:
+
+- **Base local (offline)** — 46 alimentos brasileiros comuns, valores
+  de referência por 100 g (aprox. tabela TACO).
+- **Open Food Facts (online, opcional)** — produtos industrializados,
+  consultados pelo servidor na rota `GET /api/alimentos/busca`
+  (exige login). Só o termo digitado é enviado; nenhum dado do usuário
+  sai do computador. Sem internet, a base local continua funcionando.
+
+Ao escolher uma sugestão, calorias e macros são preenchidos pela
+quantidade em gramas e recalculados se a quantidade mudar. Os valores
+continuam editáveis — confira sempre o rótulo do produto.
+
+**Para atualizar da v2.1:** pare o servidor, faça cópia do `gymcore.db`,
+descompacte esta versão numa pasta nova, copie o `gymcore.db` para
+dentro dela (ao lado do `server.js`) e rode `node server.js`.
+Nenhuma tabela nova: seus dados e contas continuam iguais.
+
+---
+
 # GYM CORE v2 — login com níveis de acesso
 
 Versão com **cadastro e login (e-mail e senha)** e três papéis:

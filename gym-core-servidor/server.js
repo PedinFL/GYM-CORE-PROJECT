@@ -1,4 +1,4 @@
-/* GYM CORE v2 — servidor local sem dependências (Node nativo).
+/* GYM CORE v3 — servidor local sem dependências (Node nativo).
    Login e-mail/senha; papéis aluno, personal, admin.
    Rodar: node server.js
    Admin: GYMCORE_ADMIN_SENHA="..." node server.js --criar-admin email "Nome" */
@@ -379,7 +379,51 @@ function resumoAluno(alunoId) {
     ultimoCheckpoint: checkpoints.length ? checkpoints[0] : null,
     totalTreinos:(estado.gymCoreWorkouts||[]).length, totalCheckpoints:(estado.gymCoreCheckpoints||[]).length };
 }
-async function tratarApi(req, res, pathname) {
+/* Busca de produtos no Open Food Facts (v3).
+   Só o termo digitado sai do computador; nenhum dado do usuário é enviado.
+   Resultado filtrado/validado no servidor e guardado em cache por 1 hora. */
+const cacheAlimentos = new Map();
+function numeroValido(valor, maximo) {
+  const n = Number(valor);
+  return Number.isFinite(n) && n >= 0 && n <= maximo ? Math.round(n * 10) / 10 : null;
+}
+async function buscarOpenFoodFacts(termo) {
+  const chave = termo.toLowerCase();
+  const emCache = cacheAlimentos.get(chave);
+  if (emCache && Date.now() - emCache.quando < 60 * 60 * 1000) return emCache.alimentos;
+  const url = "https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1"
+    + "&page_size=12&lc=pt&fields=product_name,brands,nutriments"
+    + "&search_terms=" + encodeURIComponent(termo);
+  const resposta = await fetch(url, {
+    signal: AbortSignal.timeout(6000),
+    headers: { "User-Agent": "GYM-CORE/3.0 (uso local; busca de alimentos)" }
+  });
+  if (!resposta.ok) throw new Error("Open Food Facts respondeu " + resposta.status);
+  const dados = await resposta.json();
+  const alimentos = [];
+  for (const produto of (Array.isArray(dados.products) ? dados.products : [])) {
+    const nomeBruto = typeof produto.product_name === "string" ? produto.product_name.trim() : "";
+    const nutr = produto.nutriments || {};
+    const kcal = numeroValido(nutr["energy-kcal_100g"], 1000);
+    const proteinas = numeroValido(nutr["proteins_100g"], 100);
+    const carboidratos = numeroValido(nutr["carbohydrates_100g"], 100);
+    const gorduras = numeroValido(nutr["fat_100g"], 100);
+    if (!nomeBruto || kcal === null || proteinas === null ||
+        carboidratos === null || gorduras === null) continue;
+    const marca = typeof produto.brands === "string" ? produto.brands.split(",")[0].trim() : "";
+    alimentos.push({
+      nome: (marca ? nomeBruto + " (" + marca + ")" : nomeBruto).slice(0, 120),
+      kcal100: kcal, proteinas100: proteinas,
+      carboidratos100: carboidratos, gorduras100: gorduras,
+      fonte: "Open Food Facts"
+    });
+    if (alimentos.length >= 8) break;
+  }
+  if (cacheAlimentos.size > 200) cacheAlimentos.clear();
+  cacheAlimentos.set(chave, { quando: Date.now(), alimentos });
+  return alimentos;
+}
+async function tratarApi(req, res, pathname, searchParams) {
   const metodo = req.method;
   const partes = pathname.split("/").filter(Boolean);
   if (["POST","PUT","PATCH","DELETE"].includes(metodo)) {
@@ -392,7 +436,7 @@ async function tratarApi(req, res, pathname) {
     }
   }
   if (pathname === "/api/saude" && metodo === "GET")
-    return enviarJson(res, 200, { ok:true, servico:"GYM CORE", versao:2 });
+    return enviarJson(res, 200, { ok:true, servico:"GYM CORE", versao:3 });
   if (pathname === "/api/auth/cadastro" && metodo === "POST") {
     const corpo = await lerCorpo(req);
     const problema = validarCadastro(corpo, ["aluno","personal"]);
@@ -426,6 +470,17 @@ async function tratarApi(req, res, pathname) {
   const usuarioId = usuario.id;
   if (pathname === "/api/auth/eu" && metodo === "GET")
     return enviarJson(res, 200, { usuario:resumoUsuario(usuario) });
+if (pathname === "/api/alimentos/busca" && metodo === "GET") {
+    const termo = String((searchParams && searchParams.get("q")) || "").trim();
+    if (termo.length < 3 || termo.length > 60)
+      return enviarJson(res, 400, { erro:"Digite de 3 a 60 caracteres para buscar." });
+    try {
+      const alimentos = await buscarOpenFoodFacts(termo);
+      return enviarJson(res, 200, { alimentos });
+    } catch (erro) {
+      return enviarJson(res, 502, { erro:"Busca online indisponível agora. A base local continua funcionando." });
+    }
+  }
   if (pathname === "/api/auth/logout" && metodo === "POST") {
     const token = lerCookie(req, COOKIE_SESSAO);
     if (token) db.prepare("DELETE FROM sessoes WHERE token_hash=?").run(hashToken(token));
@@ -553,7 +608,7 @@ async function tratarApi(req, res, pathname) {
 const servidor = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
-    if (url.pathname.startsWith("/api/")) await tratarApi(req, res, url.pathname);
+    if (url.pathname.startsWith("/api/")) await tratarApi(req, res, url.pathname, url.searchParams);
     else servirEstatico(req, res, url.pathname);
   } catch (erro) {
     if (erro.status) { if (!res.headersSent) enviarJson(res, erro.status, { erro:erro.message }); return; }
@@ -590,7 +645,7 @@ criarAdminCli().then(tratado => {
   }
   servidor.listen(PORT, HOST, () => {
     console.log("==============================================");
-    console.log("  GYM CORE v2 rodando (com login)!");
+    console.log("  GYM CORE v3 rodando (login + busca de alimentos)!");
     console.log(`  Abra no navegador: http://localhost:${PORT}`);
     console.log(`  Banco de dados:    ${DB_PATH}`);
     console.log("  Para parar: Ctrl+C nesta janela.");

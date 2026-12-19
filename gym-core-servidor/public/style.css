@@ -1680,3 +1680,15 @@ body.sem-login .sidebar, body.sem-login .main-content { visibility: hidden; }
 .usuarios-tabela { width: 100%; border-collapse: collapse; background: #202428; border-radius: 12px; overflow: hidden; }
 .usuarios-tabela th, .usuarios-tabela td { text-align: left; padding: 12px; border-bottom: 1px solid #30363B; font-size: 14px; }
 .usuarios-tabela th { color: #A3E635; }
+
+/* ===== v3: busca de alimentos (autocompletar) ===== */
+.food-suggestions { list-style: none; margin: 6px 0 0; padding: 4px;
+  background: #111315; border: 1px solid #2A2E33; border-radius: 10px;
+  max-height: 280px; overflow-y: auto; }
+.food-suggestions[hidden] { display: none; }
+.food-suggestion { width: 100%; text-align: left; background: none; border: none;
+  color: #F4F4F5; padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 2px; font: inherit; }
+.food-suggestion:hover, .food-suggestion:focus { background: #202428; outline: none; }
+.food-suggestion small { color: #A1A1AA; font-size: 12px; }
+.food-search-note { color: #A1A1AA; font-size: 13px; margin-top: 6px; min-height: 1em; }
